@@ -4,29 +4,66 @@ import React, { useState } from 'react'
 import Avatar from 'react-avatar-edit';
 import { useAuthState } from 'react-firebase-hooks/auth';
 import { auth } from '..';
+import { getStorage, ref, uploadBytesResumable, getDownloadURL } from "firebase/storage";
+
 
 function UserAvatar() {
+
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
   const [user] = useAuthState(auth as any);
   const [preview, setPreview] = useState(null);
+
   function onClose() {
     setPreview(null);
   }
   function onCrop(pv: any) {
     setPreview(pv);
   }
+
   function onBeforeFileLoad(elem: any) {
     if (elem.target.files[0].size > 1026800) {
       alert("File is too big!");
       elem.target.value = "";
     }
   }
-  function onFileLoad(elem:any) {
-    updateProfile(user!, {
-      photoURL: elem.target.value,
-    })
-    console.log(user);
+
+  function onFileLoad(event: React.ChangeEvent<HTMLInputElement> | File) {
+    setLoading(true);
+    setError(null);
+
+    let file: File | null = null;
+
+    if (event instanceof File) {
+      file = event;
+    }
+    else if (event.target.files) {
+      file = event.target.files[0];
+    }
+
+
+    if (!file || !user) {
+      // User is not signed in, handle this case
+      return;
+    }
+
+
+    const storageRef = ref(getStorage(), 'avatars/' + user.uid);
+    const uploadTask = uploadBytesResumable(storageRef, file);
+
+    uploadTask.on('state_changed', 
+      (snapshot) => {
+        const progress = (snapshot.bytesTransferred / snapshot.totalBytes) * 100;
+      }, 
+      () => {
+        getDownloadURL(uploadTask.snapshot.ref).then((downloadURL) => {
+          updateProfile(user!, { photoURL: downloadURL });
+          setLoading(false);
+        });
+      }
+    );
   }
-  
+
   return (
     <div>
       <Avatar
@@ -38,6 +75,8 @@ function UserAvatar() {
         onFileLoad={onFileLoad}
         src={null as unknown as string}
       />
+      {loading && <div>Uploading...</div>}
+      {error && <div>Error: {error}</div>}
       {preview && <img src={preview} alt="Preview" />}
     </div>
   );
