@@ -70,7 +70,7 @@ const FriendSearchEngine = () => {
               return (
                 <div key={user.id} style={{display: 'flex'}}>
                   {user.username}
-                  <button onClick={() => AddFriend(user)}></button>
+                  <button onClick={() => AddFriend(user)}>cl</button>
                 </div>
               )
             })

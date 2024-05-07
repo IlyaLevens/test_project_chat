@@ -9,6 +9,7 @@ import Paths from '../utils/constants';
 import { animated, Spring } from 'react-spring';
 import { Link } from 'react-router-dom';
 import page_styles from '../../styles/pages/LoginPage.module.scss';
+import { SetCurrentChat } from '../../redux/Slices/ChatSlice';
 
 function Auth() {
   //redux
@@ -99,6 +100,7 @@ function Auth() {
     dispatch(IsLoggedin(logged_in));
     dispatch(Setusername(''));
     dispatch(SetEmail('')); 
+    dispatch(SetCurrentChat(''));
     navigate(Paths.MAIN_PAGE_ROUTE);
   } 
 

@@ -3,7 +3,7 @@ import { createSlice } from '@reduxjs/toolkit'
 
 const initialState = {
   friends: [],
-  CurrentChat: [],
+  CurrentChat: '',
   Userchats: []
 }
 

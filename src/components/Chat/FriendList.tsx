@@ -2,6 +2,7 @@ import { DocumentData } from 'firebase/firestore';
 import React, { useState } from 'react'
 import { useAuthState } from 'react-firebase-hooks/auth';
 import { auth, firestore } from '../..';
+import UserInfoPopUp from '../UserInfoPopUp';
 
 const FriendList = () => {
   const [user] = useAuthState(auth as any);
@@ -23,7 +24,7 @@ const FriendList = () => {
       {friends?.map((friend: any) => {
         return (
           <div key={friend.id}>
-            <div>{friend.username}</div>
+            <UserInfoPopUp name={friend.username} chatid={friend.uid}/> 
           </div>
         )
       })}

@@ -5,8 +5,10 @@ import Footer from '../components/Footer';
 import Chat from '../components/Chat';
 import FriendSearchEngine from '../components/Chat/FriendSearchEngine';
 import FriendList from '../components/Chat/FriendList';
+import { useSelector } from 'react-redux';
 
 function ChatPage()  {
+  var CurrentChat = useSelector<any, boolean>(state => state.AuthSlice.logged_in);
   return (
     <div className={styles.grid_page}>
       <Header />
