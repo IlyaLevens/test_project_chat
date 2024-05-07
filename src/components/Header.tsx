@@ -2,10 +2,11 @@ import { useAuthState } from 'react-firebase-hooks/auth';
 import { Link } from 'react-router-dom';
 import { auth } from '..';
 import styles from '../styles/components/Header.module.scss';
+import { useSelector } from 'react-redux';
 
 function Header()  {
   const [user] = useAuthState(auth as any);
-
+  var PhotoUrl = useSelector<any, string>(state => state.AuthSlice.PhotoURL);
   return (
     <div className={`${styles.grid_header} ${styles.background}`}>
       <div className={`${styles.grid_logo}`}>
@@ -24,7 +25,9 @@ function Header()  {
             <div>no user</div>
           </>
         }
-        <div></div>
+        <div>
+          <img alt='img' src={PhotoUrl}/>
+        </div>
       </div>
     </div>
   )

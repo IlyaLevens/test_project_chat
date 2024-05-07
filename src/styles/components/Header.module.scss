@@ -6,8 +6,8 @@
 .grid_header {
   position: sticky;
   display: grid; 
-  grid-template-columns: 0.5fr 1.4fr 2.0fr; 
-  gap: 0px 0px;
+  grid-template-columns: 0.5fr 1.4fr 1.5fr 0.5fr; 
+  gap: 0px 0px 0px;
 
   .grid_logo {  display: grid;
     grid-template-columns: 1fr 1fr;

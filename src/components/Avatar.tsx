@@ -4,16 +4,19 @@ import React, { useState } from 'react'
 import Avatar from 'react-avatar-edit';
 import { useAuthState } from 'react-firebase-hooks/auth';
 import { auth } from '..';
+import { useDispatch, useSelector } from 'react-redux';
 import { getStorage, ref, uploadBytesResumable, getDownloadURL } from "firebase/storage";
+import { SetPhotoUrl } from '../redux/Slices/AuthSlice';
 
 
 function UserAvatar() {
-
+  const dispatch = useDispatch();
+  const [photourl, Setphotourl] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [user] = useAuthState(auth as any);
   const [preview, setPreview] = useState(null);
-
+  var url = useSelector<any, string>(state => state.AuthSlice.PhotoURL);
   function onClose() {
     setPreview(null);
   }
@@ -54,14 +57,15 @@ function UserAvatar() {
     uploadTask.on('state_changed', 
       (snapshot) => {
         const progress = (snapshot.bytesTransferred / snapshot.totalBytes) * 100;
-      }, 
-      () => {
         getDownloadURL(uploadTask.snapshot.ref).then((downloadURL) => {
           updateProfile(user!, { photoURL: downloadURL });
+          Setphotourl(downloadURL);
           setLoading(false);
         });
       }
     );
+    dispatch(SetPhotoUrl(photourl));         
+    console.log('адрес - ', url);
   }
 
   return (

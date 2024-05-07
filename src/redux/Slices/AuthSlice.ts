@@ -5,6 +5,7 @@ const initialState = {
   logged_in: false,
   email: '',
   username: '',
+  PhotoUrl: '',
 }
 
 const AuthSlice = createSlice({
@@ -20,9 +21,12 @@ const AuthSlice = createSlice({
     Setusername(state, action) {
       state.username = action.payload;
     },
+    SetPhotoUrl(state, action) {
+      state.PhotoUrl = action.payload;
+    }
   }
 });
 
-export const { IsLoggedin, SetEmail, Setusername } = AuthSlice.actions;
+export const { IsLoggedin, SetEmail, Setusername, SetPhotoUrl } = AuthSlice.actions;
 
 export default AuthSlice.reducer;
