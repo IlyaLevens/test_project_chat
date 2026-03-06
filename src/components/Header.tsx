@@ -4,9 +4,10 @@ import { auth } from '..';
 import styles from '../styles/components/Header.module.scss';
 import { useSelector } from 'react-redux';
 
-function Header()  {
+function Header() {
   const [user] = useAuthState(auth as any);
-  var PhotoUrl = useSelector<any, string>(state => state.AuthSlice.PhotoURL);
+  const photoUrl = useSelector<any, string>(state => state.AuthSlice.PhotoURL);
+
   return (
     <div className={`${styles.grid_header} ${styles.background}`}>
       <div className={`${styles.grid_logo}`}>
@@ -18,19 +19,21 @@ function Header()  {
       </div>
       <div className={styles.links}>
         <Link to='/login'>Log in page</Link>
-        {user ?
+        {user ? (
           <Link to='/profile'>{user.displayName}</Link>
-          :
-          <>
-            <div>no user</div>
-          </>
-        }
+        ) : (
+          <div>no user</div>
+        )}
         <div>
-          <img alt='img' src={PhotoUrl}/>
+          {photoUrl ? (
+            <img src={photoUrl} alt="avatar" width={30} height={30} style={{ borderRadius: '50%' }} />
+          ) : (
+            <div>No avatar</div>
+          )}
         </div>
       </div>
     </div>
-  )
+  );
 }
 
 export default Header;

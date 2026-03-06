@@ -3,7 +3,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import firebase from "firebase/compat/app";
 import styles from '../../styles/components/Auth.module.scss';
 import { auth, firestore } from '../../index'
-import { IsLoggedin, SetEmail, Setusername } from '../../redux/Slices/AuthSlice';
+import { IsLoggedin, SetEmail, SetPhotoUrl, Setusername } from '../../redux/Slices/AuthSlice';
 import { useNavigate } from 'react-router';
 import Paths from '../utils/constants';
 import { animated, Spring } from 'react-spring';
@@ -34,9 +34,13 @@ function Auth() {
     const provider = new firebase.auth.GoogleAuthProvider();
     auth.signInWithPopup(provider).then((user) => {    
       logged_in = true;
+      firestore.collection('UserData').doc(user.user?.uid).get({
+        
+      })
       dispatch(Setusername(user.user?.displayName));
       dispatch(IsLoggedin(logged_in));   
       dispatch(SetEmail(user.user?.email));
+
       console.log(user);
       navigate(Paths.MAIN_PAGE_ROUTE);
       if (user?.additionalUserInfo?.isNewUser) {
@@ -44,7 +48,11 @@ function Auth() {
           uid: user.user?.uid,
           username: user.user?.displayName,
         })
+        user.user?.updateProfile({
+          photoURL: user.user?.photoURL,
+        });
       }
+      dispatch(SetPhotoUrl(user.user?.photoURL));
     });
   }
   
@@ -57,7 +65,7 @@ function Auth() {
     ).then(user=>{
       console.log(user);
       user.user?.updateProfile({
-        displayName: Username
+        displayName: Username,
       })
       logged_in = true;  
       firestore.collection('UserData').doc(user.user?.uid).set({

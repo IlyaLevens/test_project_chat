@@ -23,6 +23,9 @@ function UserAvatar() {
   function onCrop(pv: any) {
     setPreview(pv);
   }
+  function getAvatar(elem: any) {
+
+  }
 
   function onBeforeFileLoad(elem: any) {
     if (elem.target.files[0].size > 1026800) {
@@ -77,7 +80,7 @@ function UserAvatar() {
         onClose={onClose}
         onBeforeFileLoad={onBeforeFileLoad}
         onFileLoad={onFileLoad}
-        src={null as unknown as string}
+        src={url}
       />
       {loading && <div>Uploading...</div>}
       {error && <div>Error: {error}</div>}

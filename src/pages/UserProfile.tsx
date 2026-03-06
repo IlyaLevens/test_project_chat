@@ -1,6 +1,6 @@
 import { DocumentData } from 'firebase/firestore';
 import React, { useState } from 'react'
-import Avatar from '../components/Avatar';
+import Avatar from '../components/Avatarka';
 import { useAuthState } from 'react-firebase-hooks/auth';
 import { auth, firestore } from '..';
 import Footer from '../components/Footer';
